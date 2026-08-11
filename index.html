@@ -11,6 +11,8 @@
 <style>
 /* ══════════════════════════════════════════
    2ª RODADA — SOMENTE OS DISPOSITIVOS DESTACADOS
+   Cada item exibe o TEXTO ORIGINAL (proposta votada em 27/04/2026)
+   e o TEXTO EM DELIBERAÇÃO (anteprojeto consolidado).
    Configure SCRIPT_URL no bloco <script> abaixo.
    ══════════════════════════════════════════ */
 
@@ -92,7 +94,7 @@ body {
   position: sticky; top: 0; z-index: 100;
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
 }
-.header-inner { max-width: 820px; margin: 0 auto; }
+.header-inner { max-width: 860px; margin: 0 auto; }
 .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 .header .badge-sm { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate-400); font-weight: 600; margin-bottom: 2px; }
 .header h1 { font-size: 17px; font-weight: 700; margin: 0; }
@@ -115,7 +117,7 @@ body {
 .contadores .txt strong { color: var(--slate-200); }
 
 /* ── CORPO ── */
-.corpo { max-width: 820px; margin: 0 auto; padding: 22px 16px 120px; }
+.corpo { max-width: 860px; margin: 0 auto; padding: 22px 16px 120px; }
 
 .aviso-escopo {
   background: #fff; border: 1px solid var(--des-bd); border-left: 5px solid var(--des);
@@ -125,8 +127,9 @@ body {
   font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
   color: var(--des); margin: 0 0 8px; font-weight: 700;
 }
-.aviso-escopo p { font-size: 12.5px; color: var(--slate-700); line-height: 1.7; margin: 0 0 6px; }
-.aviso-escopo .legenda { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.aviso-escopo p { font-size: 12.5px; color: var(--slate-700); line-height: 1.7; margin: 0 0 8px; }
+.aviso-escopo p:last-child { margin-bottom: 0; }
+.aviso-escopo .legenda { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 
 .titulo-secao {
   background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
@@ -146,9 +149,7 @@ body {
 
 .item-body { padding: 15px 20px; }
 .item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.item-ref {
-  font-size: 13px; font-weight: 800; color: var(--slate-900);
-}
+.item-ref { font-size: 13px; font-weight: 800; color: var(--slate-900); }
 .selo {
   display: inline-block; padding: 2px 8px; border-radius: 3px;
   font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
@@ -160,18 +161,44 @@ body {
 
 .contexto {
   font-size: 11px; color: var(--slate-400); font-style: italic;
-  padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--slate-200);
+  padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px dashed var(--slate-200);
 }
-.item-texto { font-size: 13.5px; line-height: 1.75; color: var(--slate-900); }
-.item-texto .sub { display: block; margin-left: 18px; margin-top: 5px; font-size: 12.5px; color: var(--slate-800); }
+
+/* ── BLOCOS DE TEXTO: ORIGINAL × EM DELIBERAÇÃO ── */
+.bloco { border-radius: 6px; padding: 11px 14px; margin-top: 10px; }
+.bloco-lbl {
+  font-size: 8.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.11em; margin-bottom: 6px;
+}
+.bloco-txt { line-height: 1.72; }
+.bloco-txt .sub { display: block; margin-left: 16px; margin-top: 5px; }
+
+.bloco-orig { background: var(--slate-50); border: 1px solid var(--slate-200); }
+.bloco-orig .bloco-lbl { color: var(--slate-400); }
+.bloco-orig .bloco-txt { color: var(--slate-500); font-size: 12.5px; }
+
+.bloco-prop { background: var(--des-bg); border: 1px solid var(--des-bd); }
+.bloco-prop .bloco-lbl { color: var(--des); }
+.bloco-prop .bloco-txt { color: var(--slate-900); font-size: 13.5px; }
+
+.bloco-unico { background: #fff; border: 1px solid var(--slate-200); }
+.bloco-unico .bloco-lbl { color: var(--slate-500); }
+.bloco-unico .bloco-txt { color: var(--slate-900); font-size: 13.5px; }
+
+.bloco-sup { background: var(--con-bg); border: 1px solid var(--con-bd); }
+.bloco-sup .bloco-lbl { color: var(--con); }
+.bloco-sup .bloco-txt { color: var(--slate-900); font-size: 13.5px; }
+
+.vazio { font-style: italic; color: var(--slate-400); font-size: 12px; }
+
 .item-nota {
-  margin-top: 9px; padding: 8px 12px; background: var(--slate-50);
+  margin-top: 10px; padding: 8px 12px; background: var(--slate-50);
   border-left: 3px solid var(--slate-300); border-radius: 0 4px 4px 0;
   font-size: 11px; color: var(--slate-500); line-height: 1.6;
 }
 
 /* ── BOTÕES DE VOTO ── */
-.btns-voto { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.btns-voto { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 13px; }
 .btn-voto {
   padding: 7px 15px; font-size: 11px; font-weight: 500; font-family: var(--font);
   letter-spacing: 0.04em; text-transform: uppercase;
@@ -270,9 +297,9 @@ body {
 
     <div class="escopo">
       <strong>Escopo desta votação.</strong> Votam-se <strong>apenas</strong> os dispositivos
-      destacados para emenda na apuração de 27/04/2026, agora com os textos compilados pelo
-      Conselho Fiscal (art. 19 da Convenção). Os demais dispositivos já estão aprovados e
-      <strong>não</strong> voltam à deliberação.
+      destacados para emenda na apuração de 27/04/2026. Cada item traz o
+      <strong>texto original</strong> e o <strong>texto em deliberação</strong>, lado a lado.
+      Os demais dispositivos já estão aprovados e <strong>não</strong> voltam à deliberação.
     </div>
 
     <div id="form-login">
@@ -320,14 +347,15 @@ body {
   <div class="corpo">
     <div class="aviso-escopo">
       <h2>Como ler esta cédula</h2>
-      <p>Cada item traz o dispositivo destacado com o texto que vai à deliberação. O selo indica a natureza do texto:</p>
+      <p>Cada item traz dois blocos: em <strong>cinza</strong>, o <strong>texto original</strong>, tal como submetido à votação de 27/04/2026; em <strong>roxo</strong>, o <strong>texto em deliberação</strong>, que é o que se aprova ou se rejeita agora.</p>
+      <p><strong>Seu voto recai sobre o texto em deliberação.</strong> Voto contrário mantém o texto original.</p>
       <div class="legenda">
         <span class="selo selo-novo">Texto novo</span>
         <span class="selo selo-mantido">Redação mantida</span>
         <span class="selo selo-supressao">Supressão</span>
         <span class="selo selo-aprovado">Altera dispositivo aprovado</span>
       </div>
-      <p style="margin-top:10px"><strong>Redação mantida</strong> significa que não houve texto alternativo compilado para aquele dispositivo — o texto original volta ao colégio para que seja aprovado ou rejeitado em definitivo.</p>
+      <p><strong>Redação mantida</strong> significa que não houve texto alternativo compilado — o texto original volta ao colégio para ser aprovado ou rejeitado em definitivo, e por isso aparece em bloco único.</p>
     </div>
     <div id="corpo-itens"></div>
   </div>
@@ -362,8 +390,11 @@ const RODADA = 2;
 
 /* ══════════════════════════════════════════════════════════════
    DISPOSITIVOS SUBMETIDOS À 2ª VOTAÇÃO
-   Fonte: lista de destaques da apuração de 27/04/2026, com os
-   textos do Anteprojeto Consolidado.
+
+   original / originalSubs  → texto da proposta votada em 27/04/2026
+   texto / subs             → texto em deliberação (anteprojeto)
+   identico: true           → não houve alternativa; bloco único
+   semOriginal: true        → dispositivo inexistente na proposta anterior
    origem: "novo" | "mantido" | "supressao" | "aprovado"
    ══════════════════════════════════════════════════════════════ */
 const ITENS = [
@@ -371,17 +402,22 @@ const ITENS = [
 /* ── TÍTULO II ── */
 {id:"a3iic", secao:"Título II – Da Propriedade e das Áreas", ref:"Art. 3º, II, “c”", origem:"novo",
  contexto:"Art. 3º. O condomínio é composto por: […] II. Áreas Comuns:",
+ original:"c) a Casa de Farinha composta por forno a lenha, prensa, caixão para massa prensada, roda movimentada por dois homens, caixão de farinha torrada e áreas para prensagem e raspagem da mandioca;",
  texto:"c) a Casa de Farinha, composta por forno a lenha, prensa, caixão para massa prensada, roda movimentada por dois homens, caixão de farinha torrada e áreas para prensagem e raspagem da mandioca, conforme estado de conservação e equipamentos existentes na data desta Convenção, cuja atualização do memorial descritivo poderá ser feita por simples deliberação da assembleia geral ordinária, dispensada nova alteração convencional;"},
 
 {id:"a3iie", ref:"Art. 3º, II, “e”", origem:"novo",
  contexto:"Art. 3º, II — Áreas Comuns",
+ original:"e) dois poços:",
+ originalSubs:["1. um escavado com 8m de profundidade, diâmetro de 1m, situado no quadrilátero da base do catavento, revestido com anéis de cimento, equipado com instalações para elevação e distribuição;",
+               "2. outro artesiano com 24m de profundidade, 6” de diâmetro, perfurado nas imediações da casa de farinha, revestido com tubos geomecânicos, equipado com bomba elétrica submersa e rede de distribuição;"],
  texto:"e) os poços de água, atualmente em número de dois:",
  subs:["1. um escavado, com aproximadamente 8m de profundidade e 1m de diâmetro, situado no quadrilátero da base do catavento, revestido com anéis de cimento, equipado com instalações para elevação e distribuição;",
        "2. outro artesiano, com aproximadamente 24m de profundidade e 6” de diâmetro, perfurado nas imediações da casa de farinha, revestido com tubos geomecânicos, equipado com bomba elétrica submersa e rede de distribuição;",
        "A abertura, desativação ou substituição de poços não exige alteração desta Convenção, bastando registro no balancete e comunicação à assembleia geral ordinária seguinte;"]},
 
 {id:"a3iihi", ref:"Art. 3º, II, “h” e “i”", origem:"novo",
- contexto:"Art. 3º, II — Áreas Comuns · desdobramento da antiga alínea “h” em duas",
+ contexto:"Art. 3º, II — Áreas Comuns · desdobramento da alínea “h” em duas",
+ original:"h) as cercas e os muros de limite, os portões, via de acesso aos lotes, rede elétrica e iluminação viária e da quadra de areia;",
  texto:"h) as cercas e os muros de limite, os portões e a via de acesso aos lotes;",
  subs:["i) a rede elétrica e a iluminação viária e da quadra de areia;"],
  nota:"Voto único: as duas alíneas resultam do desdobramento de um mesmo dispositivo. Aprovadas, as alíneas seguintes passam a “j” (casa do caseiro) e “k” (demais coisas da planta)."},
@@ -389,168 +425,195 @@ const ITENS = [
 /* ── TÍTULO IV ── */
 {id:"a4i", secao:"Título IV – Dos Condôminos: Direitos e Deveres", ref:"Art. 4º, I", origem:"novo",
  contexto:"Art. 4º. Define-se como Condômino:",
+ original:"I. o proprietário de área comum;",
  texto:"I. o proprietário de área comum, observado o § 1º;"},
 
-{id:"a4ii", ref:"Art. 4º, II", origem:"mantido",
+{id:"a4ii", ref:"Art. 4º, II", origem:"mantido", identico:true,
  contexto:"Art. 4º. Define-se como Condômino:",
  texto:"II. o proprietário de lote;"},
 
 {id:"a4iii", ref:"Art. 4º, III", origem:"novo",
  contexto:"Art. 4º. Define-se como Condômino:",
+ original:"III. o proprietário de chalé;",
  texto:"III. o proprietário de chalé, independentemente do regime jurídico — superfície, acessão ou outro — sob o qual a edificação se vincula ao lote em que está implantada;"},
 
 {id:"a4iv", ref:"Art. 4º, IV", origem:"novo",
  contexto:"Art. 4º. Define-se como Condômino:",
+ original:"IV. o viúvo ou a viúva de filho de João Cunha Rebouças e Maria do Carmo Rebouças, enquanto desejar;",
  texto:"IV. o cônjuge sobrevivente (viúvo ou viúva) de filho ou filha de João Cunha Rebouças e Maria do Carmo Rebouças, enquanto desejar;"},
 
 {id:"a4p1", ref:"Art. 4º, § 1º", origem:"novo",
  contexto:"Art. 4º — condição de condômino do inciso I",
+ original:"§ 1º. O Inciso I somente é aplicável aos filhos e filhas de João Cunha Rebouças e Maria do Carmo Rebouças.",
  texto:"§ 1º. O inciso I é exclusivo dos filhos e filhas de João Cunha Rebouças e Maria do Carmo Rebouças e dos seus respectivos meeiros ou meeiras, sendo intransferível a terceiros por ato entre vivos; falecido o titular, a condição transmite-se aos seus herdeiros na forma da lei sucessória, sem prejuízo do disposto no inciso V para os demais descendentes."},
 
 {id:"a4p2", ref:"Art. 4º, § 2º", origem:"novo",
  contexto:"Art. 4º — definição de Chalé, para fins do inciso III",
+ original:"§ 2º. Para fins do Inciso III entende-se por Chalé qualquer obra humana habitável.",
  texto:"§ 2º. Para fins do inciso III, entende-se por Chalé toda edificação habitável implantada sobre lote próprio ou alheio, registrada perante o Conselho Fiscal, que manterá cadastro atualizado dos chalés existentes e de seus proprietários."},
 
 {id:"a6ii", ref:"Art. 6º, II", origem:"novo",
  contexto:"Art. 6º. São direitos do Condômino:",
+ original:"II. utilizar as áreas comuns conforme a sua destinação, sem excluir a utilização pelos demais;",
  texto:"II. utilizar as áreas comuns conforme a sua destinação, observada a ordem de reserva ou agendamento aplicável a cada bem (art. 13), sem excluir a utilização pelos demais condôminos, descendentes ou dependentes;",
  nota:"Remissão corrigida: o anteprojeto remetia a “arts. 13 e 26”, mas o art. 26 trata de rateio de despesas, não de reserva."},
 
 {id:"a6iv", ref:"Art. 6º, IV", origem:"novo",
  contexto:"Art. 6º. São direitos do Condômino:",
+ original:"IV. convocar e participar das assembleias e nelas debater os assuntos da ordem do dia;",
  texto:"IV. convocar assembleia geral, na forma do art. 15, e participar das assembleias, nelas debatendo e votando os assuntos da ordem do dia;"},
 
 {id:"a7vi", ref:"Art. 7º, VI", origem:"novo",
  contexto:"Art. 7º. São deveres do Condômino:",
+ original:"VI. abster-se de obras que comprometam a segurança ou a estética do conjunto;",
  texto:"VI. abster-se de realizar obras, ampliações ou modificações externas que comprometam a segurança, a estética do conjunto ou os limites do lote, sem prévia aprovação do síndico, ouvido o Conselho Fiscal quando a obra exceder simples reforma interna;"},
 
 {id:"a7vii", ref:"Art. 7º, VII", origem:"novo",
  contexto:"Art. 7º. São deveres do Condômino:",
+ original:"VII. manter o lote limpo, mesmo antes de edificar;",
  texto:"VII. manter o lote limpo e roçado, mesmo antes de edificar, sob pena de, após notificação e prazo de 15 (quinze) dias sem regularização, o serviço ser executado pelo condomínio, com o custo lançado contra o condômino omisso, acrescido de 20% (vinte por cento) a título de administração;"},
 
 /* ── TÍTULO V ── */
 {id:"a8iiib", secao:"Título V – Da Administração do Condomínio", ref:"Art. 8º, III, “b”", origem:"novo",
  contexto:"Art. 8º, III. Conselho Fiscal — competências:",
+ original:"b) autorizar estadas superiores a 15 dias;",
  texto:"b) autorizar, nos termos do art. 13, § 1º, as estadas na Casa Paterna superiores a 15 (quinze) dias;",
  nota:"Remissão ajustada ao art. 13 renumerado (a regra das estadas passou de § 2º a § 1º)."},
 
 {id:"a8iiie", ref:"Art. 8º, III, “e”", origem:"novo",
  contexto:"Art. 8º, III. Conselho Fiscal — competências:",
+ original:"e) conduzir o processo eleitoral;",
  texto:"e) conduzir o processo eleitoral, sendo vedado a membro candidato participar dos atos de habilitação de candidaturas ou de apuração do pleito em que concorre, cabendo tais atos aos demais membros não candidatos; havendo candidatura de todos os membros do Conselho, a condução caberá a comissão eleitoral ad hoc de 3 (três) condôminos não candidatos, escolhidos em assembleia;"},
 
 {id:"a8iiif", ref:"Art. 8º, III, “f”", origem:"novo",
  contexto:"Art. 8º, III. Conselho Fiscal — competências:",
+ original:"f) instaurar, processar e instruir o procedimento apuratório por descumprimento da convenção ou leis de regência, submetendo o relatório e a proposta de arquivamento ou sanção à deliberação da assembleia;",
  texto:"f) instaurar, processar e instruir o procedimento apuratório por descumprimento da convenção ou das leis de regência, assegurados ao condômino investigado o contraditório e a ampla defesa, com prazo de manifestação de 15 (quinze) dias após notificação, submetendo o relatório e a proposta de arquivamento ou sanção à deliberação da assembleia;"},
 
-{id:"a9p1", ref:"Art. 9º, § 1º", origem:"mantido",
+{id:"a9p1", ref:"Art. 9º, § 1º", origem:"mantido", identico:true,
  contexto:"Art. 9º — eleição e mandato",
- texto:"§ 1º. O mandato de todos os membros eleitos será de 2 (dois) anos, permitida a reeleição sucessiva e indefinida para qualquer um dos cargos."},
+ texto:"§ 1º. O mandato de todos os membros eleitos será de dois anos, permitida a reeleição sucessiva e indefinida para qualquer um dos cargos."},
 
-{id:"a9p2", ref:"Art. 9º, § 2º", origem:"mantido",
+{id:"a9p2", ref:"Art. 9º, § 2º", origem:"mantido", identico:true,
  contexto:"Art. 9º — eleição e mandato",
- texto:"§ 2º. Os eleitos serão empossados no dia 1º de janeiro seguinte à sua eleição, o qual findará em 31 de dezembro do ano posterior."},
+ texto:"§ 2º. Os eleitos serão empossados no 1º de janeiro seguinte à sua eleição, o qual findará em 31 de dezembro do ano posterior."},
 
 /* ── TÍTULO VI ── */
 {id:"a10caput", secao:"Título VI – Das Unidades Autônomas (Lotes)", ref:"Art. 10, caput", origem:"aprovado",
  contexto:"Art. 10 — destinação e divisas dos lotes",
+ original:"Art. 10. Os 16 lotes de uso individual destinam-se à edificação residencial unifamiliar, sendo vedada a construção de muros ou gradis divisórios entre eles. É permitido o cultivo de cercas vivas.",
  texto:"Art. 10. Os 16 lotes de uso individual destinam-se à edificação residencial unifamiliar, sendo permitido o cultivo de cerca viva ou a instalação de gradis. É vedada a construção de muros ou cercas com linhas de arame.",
- nota:"O caput do art. 10 foi APROVADO na 1ª rodada. Esta é uma proposta de alteração do texto já aprovado, submetida ao colégio por deliberação do Conselho Fiscal. Rejeitada, prevalece a redação aprovada em 27/04/2026."},
+ nota:"O caput do art. 10 foi APROVADO na 1ª rodada. Esta é proposta de alteração de texto já aprovado. Rejeitada, prevalece a redação aprovada em 27/04/2026."},
 
 {id:"a10p1", ref:"Art. 10, § 1º", origem:"novo",
  contexto:"Art. 10 — alienação de lotes e chalés",
+ original:"§ 1º. A alienação ou permuta de lotes ou chalés e o direito de edificar são restritos aos herdeiros, seus descendentes e dependentes.",
  texto:"§ 1º. A alienação onerosa de lote ou chalé, e a cessão do direito de neles edificar, é restrita aos herdeiros, seus descendentes e dependentes, aos quais se assegura direito de preferência, na ordem: (i) demais coproprietários do bem; (ii) herdeiros; (iii) descendentes; (iv) dependentes."},
 
-{id:"a10p2", ref:"Art. 10, § 2º", origem:"novo",
+{id:"a10p2", ref:"Art. 10, § 2º", origem:"novo", semOriginal:true,
  contexto:"Art. 10 — exercício do direito de preferência",
  texto:"§ 2º. O alienante notificará o Conselho Fiscal, por escrito, com as condições do negócio, para manifestação dos titulares da preferência em 30 (trinta) dias, sob pena de decadência."},
 
 {id:"a10p3", ref:"Art. 10, § 3º", origem:"novo",
  contexto:"Art. 10 — indivisibilidade do lote",
+ original:"§ 2º. É vedado o desmembramento dos lotes em frações inferiores às originais.",
  texto:"§ 3º. É vedado o desmembramento de lote em partes de área inferior à do lote original, ainda que para transferência a mais de um herdeiro, descendente ou dependente, os quais exercerão a titularidade em condomínio sobre o lote indivisível.",
- nota:"Renumerado: no anteprojeto este dispositivo aparecia também como “§ 2º”, em duplicidade com o anterior."},
+ nota:"Renumerado de § 2º para § 3º, em razão do novo § 2º acima."},
 
 /* ── TÍTULO VII ── */
 {id:"a12caput", secao:"Título VII – Das Áreas Comuns e Sua Utilização", ref:"Art. 12, caput", origem:"novo",
  contexto:"Art. 12 — utilização das áreas comuns",
+ original:"Art. 12. As áreas comuns são de livre utilização pelos condôminos, descendentes e dependentes, desde que não impeça o uso pelos demais.",
  texto:"Art. 12. As áreas comuns são de livre utilização pelos condôminos, seus descendentes e dependentes, respeitadas as hipóteses de reserva."},
 
-{id:"a12p1", ref:"Art. 12, § 1º", origem:"mantido",
- contexto:"Art. 12 — definição de Dependente",
- texto:"§ 1º. Consideram-se Dependentes aqueles que, independentemente de laço consanguíneo, desfrutam de reconhecimento e tratamento familiar análogo ao de descendentes."},
+{id:"a12p1", ref:"Art. 12, § 1º", origem:"mantido", identico:true,
+ contexto:"Art. 12 — definição de Dependente (era o Parágrafo Único)",
+ texto:"§ 1º. Consideram-se Dependentes aqueles que, independentemente de laço consanguíneo, desfrutam de reconhecimento e tratamento familiar análogo ao de descendentes.",
+ nota:"Texto inalterado; passa de Parágrafo Único a § 1º pela criação do § 2º."},
 
-{id:"a12p2", ref:"Art. 12, § 2º", origem:"novo",
+{id:"a12p2", ref:"Art. 12, § 2º", origem:"novo", semOriginal:true,
  contexto:"Art. 12 — cessação da condição de Dependente",
  texto:"§ 2º. A condição de dependente cessa com o fim da convivência que a originou, cabendo ao condômino comunicar o fato ao Conselho Fiscal em até 30 (trinta) dias."},
 
 {id:"a13ii", ref:"Art. 13, II", origem:"novo",
  contexto:"Art. 13. O uso da Casa Paterna reger-se-á pelos critérios de: […]",
+ original:"II. ordem de chegada, respeitado o agendamento.",
  texto:"II. inexistindo agendamento conflitante, prevalece a ordem cronológica do pedido de reserva."},
 
 {id:"a13sup", ref:"Art. 13 — supressão do § 1º", origem:"supressao",
- contexto:"Dispositivo constante da proposta votada em 27/04/2026",
- texto:"Suprimir o § 1º do art. 13, de seguinte teor: “A prioridade de agendamento não se aplica aos enfermos e menores de 12 anos acompanhados das mães.”",
- nota:"Item submetido em separado por implicar a eliminação de uma regra de prioridade. Voto FAVORÁVEL = suprimir; CONTRÁRIO = manter a regra na Convenção."},
+ contexto:"Proposta de supressão de dispositivo submetido em 27/04/2026",
+ original:"§ 1º. A prioridade de agendamento não se aplica aos enfermos e menores de 12 anos acompanhados das mães.",
+ texto:"Suprimir integralmente o dispositivo, que não é reproduzido no anteprojeto consolidado.",
+ nota:"Item submetido em separado por implicar a eliminação de uma regra de prioridade. Voto FAVORÁVEL = suprimir; CONTRÁRIO = manter o § 1º na Convenção."},
 
-{id:"a13p1", ref:"Art. 13, § 1º", origem:"mantido",
- contexto:"Art. 13 — duração das estadas na Casa Paterna",
- texto:"§ 1º. Estadas superiores a 15 (quinze) dias dependem de autorização do Conselho Fiscal (art. 8º, III, “b”); estadas superiores a 60 (sessenta) dias dependem de aprovação em assembleia especialmente convocada para tal finalidade."},
+{id:"a13p1", ref:"Art. 13, § 1º", origem:"mantido", identico:true,
+ contexto:"Art. 13 — duração das estadas na Casa Paterna (era o § 2º)",
+ texto:"§ 1º. As estadas superiores a 15 dias requerem autorização do conselho fiscal. As estadas maiores que 60 dias devem ser aprovadas por assembleia especialmente convocada para tal finalidade.",
+ nota:"Texto inalterado; renumerado de § 2º para § 1º caso aprovada a supressão do item anterior."},
 
 {id:"a13p2", ref:"Art. 13, § 2º", origem:"novo",
- contexto:"Art. 13 — ocupação parcial da Casa Paterna",
+ contexto:"Art. 13 — ocupação parcial da Casa Paterna (era o § 3º)",
+ original:"§ 3º. A ocupação parcial da casa por um condômino, descendente ou dependente não exclui o direito de uso dos cômodos livres pelos demais.",
  texto:"§ 2º. A ocupação parcial da Casa Paterna por um condômino, descendente ou dependente não exclui o direito de uso dos cômodos livres pelos demais, desde que haja anuência do ocupante e observadas as regras de convivência e privacidade que a assembleia geral vier a aprovar em regimento interno."},
 
-{id:"a13p3", ref:"Art. 13, § 3º", origem:"mantido",
- contexto:"Art. 13 — direitos dos descendentes e dependentes que renunciaram",
+{id:"a13p3", ref:"Art. 13, § 3º", origem:"mantido", identico:true,
+ contexto:"Art. 13 — direitos de quem renunciou à herança (era o § 4º)",
  texto:"§ 3º. Aos descendentes ou dependentes dos filhos ou filhas de João Cunha Rebouças e Maria do Carmo Rebouças que tenham renunciado à herança ou cota-parte são assegurados os direitos de:",
  subs:["I. visitação, das 8h às 20h;",
-       "II. reserva da casa paterna, mediante pagamento antecipado de taxa de uso correspondente ao valor de duas faxinas constantes do último balancete, subordinada à disponibilidade de agenda após atendidos os pedidos dos condôminos, descendentes e dependentes."]},
+       "II. reserva da casa paterna, pagando antecipadamente a taxa de uso, a qual corresponderá ao valor de duas faxinas constantes do último balancete."],
+ nota:"Texto inalterado; renumerado de § 4º para § 3º."},
 
-{id:"a13p4", ref:"Art. 13, § 4º", origem:"mantido",
- contexto:"Art. 13 — preferência na reserva",
+{id:"a13p4", ref:"Art. 13, § 4º", origem:"mantido", identico:true,
+ contexto:"Art. 13 — preferência na reserva (era o § 5º)",
  texto:"§ 4º. Os condôminos, seus descendentes ou dependentes terão preferência na reserva da casa em relação aos familiares não condôminos referidos no § 3º.",
- nota:"Renumerado de § 5º para § 4º, com a remissão interna ajustada, em razão da supressão do antigo § 1º."},
+ nota:"Texto inalterado; renumerado de § 5º para § 4º, com a remissão interna ajustada de § 4º para § 3º."},
 
 /* ── TÍTULO IX ── */
 {id:"a20pu", secao:"Título IX – Do Colégio Eleitoral", ref:"Art. 20, Parágrafo Único", origem:"novo",
  contexto:"Art. 20 — composição do colégio eleitoral",
+ original:"Parágrafo Único. Quando em uma das modalidades de condômino houver copropriedade, comporá o colégio eleitoral apenas um dos proprietários previamente indicado ao presidente do conselho.",
  texto:"Parágrafo Único. Havendo copropriedade em qualquer modalidade de condômino, o colégio eleitoral será composto por representante único, indicado por escrito ao presidente do Conselho Fiscal até 5 (cinco) dias antes do edital de convocação."},
 
-{id:"a21pu", ref:"Art. 21, Parágrafo Único", origem:"mantido",
+{id:"a21pu", ref:"Art. 21, Parágrafo Único", origem:"mantido", identico:true,
  contexto:"Art. 21 — elegibilidade",
  texto:"Parágrafo Único. São inelegíveis os inadimplentes e seus respectivos descendentes ou dependentes."},
 
 /* ── TÍTULO X ── */
-{id:"a23i", secao:"Título X – Do Fundo Financeiro", ref:"Art. 23, I", origem:"mantido",
+{id:"a23i", secao:"Título X – Do Fundo Financeiro", ref:"Art. 23, I", origem:"mantido", identico:true,
  contexto:"Art. 23. Tipos de quinhões para rateio:",
  texto:"I. proprietário de área comum: 1 (um) quinhão;"},
 
-{id:"a23iv", ref:"Art. 23, IV", origem:"mantido",
+{id:"a23iv", ref:"Art. 23, IV", origem:"mantido", identico:true,
  contexto:"Art. 23. Tipos de quinhões para rateio:",
  texto:"IV. viúvo ou viúva de filho ou filha de João Cunha Rebouças e Maria do Carmo Rebouças: 1 (um) quinhão;"},
 
-{id:"a23v", ref:"Art. 23, V", origem:"mantido",
+{id:"a23v", ref:"Art. 23, V", origem:"mantido", identico:true,
  contexto:"Art. 23. Tipos de quinhões para rateio:",
  texto:"V. descendente ou dependente de filho ou filha de João Cunha Rebouças e Maria do Carmo Rebouças: 1 (um) quinhão."},
 
 {id:"a24caput", ref:"Art. 24, caput", origem:"novo",
  contexto:"Art. 24 — destinação das cotas em atraso",
+ original:"Art. 24. Os pagamentos das cotas condominiais dos exercícios anteriores irão para a rubrica de reserva, até que esta corresponda a 50% do orçamento das receitas. O excedente integrará a rubrica de investimentos para o próximo exercício.",
  texto:"Art. 24. Os valores recebidos a título de quitação de cotas condominiais em atraso, relativas a exercícios anteriores, serão destinados à rubrica de reserva, até que esta atinja 50% (cinquenta por cento) do orçamento anual das receitas ordinárias vigente à época do recebimento; atingido esse patamar, o excedente será destinado à rubrica de investimentos do exercício em curso."},
 
-{id:"a24pu", ref:"Art. 24, Parágrafo único", origem:"novo",
+{id:"a24pu", ref:"Art. 24, Parágrafo único", origem:"novo", semOriginal:true,
  contexto:"Art. 24 — finalidade e uso da rubrica de reserva",
  texto:"Parágrafo único. A rubrica de reserva destina-se a despesas emergenciais ou extraordinárias não previstas no orçamento, cuja utilização depende de deliberação do Conselho Fiscal, com ratificação pela assembleia geral ordinária seguinte."},
 
 {id:"a25caput", ref:"Art. 25, caput", origem:"novo",
  contexto:"Art. 25 — contribuições voluntárias",
+ original:"Art. 25. As contribuições voluntárias integrarão a rubrica de investimentos, podendo ser feitas por qualquer pessoa natural ou jurídica e, ainda que habituais, não darão ao doador direitos exclusivos dos condôminos.",
  texto:"Art. 25. As contribuições voluntárias, de qualquer pessoa natural ou jurídica, integrarão a rubrica de investimentos e serão registradas, com identificação do doador e do valor, no balancete do respectivo exercício."},
 
-{id:"a25pu", ref:"Art. 25, Parágrafo único", origem:"novo",
+{id:"a25pu", ref:"Art. 25, Parágrafo único", origem:"novo", semOriginal:true,
  contexto:"Art. 25 — efeitos da contribuição voluntária",
  texto:"Parágrafo único. Contribuições voluntárias, ainda que habituais ou de valor expressivo, não conferem ao doador condição de condômino, direito de voto, ou qualquer direito real ou preferencial sobre o condomínio, podendo a assembleia deliberar formas honoríficas de reconhecimento que não impliquem tais direitos."},
 
 {id:"a26", ref:"Art. 26", origem:"novo",
  contexto:"Art. 26 — despesas comuns e critério de rateio",
- texto:"Art. 26. As despesas com o consumo de energia da iluminação de estrada de acesso aos lotes e áreas comuns, do sistema de irrigação, da manutenção dos poços e das bombas, o abastecimento de água e energia da casa paterna e da casa do caseiro, bem como da conservação e manutenção de todos os bens relacionados no art. 3º, II, da Convenção, serão rateadas entre os condôminos na proporção dos quinhões de que trata o art. 23, e comporão o orçamento ordinário de que trata o art. 8º, I, “b”."}
+ original:"Art. 26. As despesas com o consumo de energia da iluminação de estrada de acesso aos lotes e áreas comuns, do sistema de irrigação, da manutenção dos poços e das bombas, o abastecimento de água e energia da casa paterna e da casa do caseiro bem como da conservação e manutenção de todos os bens relacionados no art. 3º, II, da Convenção.",
+ texto:"Art. 26. As despesas com o consumo de energia da iluminação de estrada de acesso aos lotes e áreas comuns, do sistema de irrigação, da manutenção dos poços e das bombas, o abastecimento de água e energia da casa paterna e da casa do caseiro, bem como da conservação e manutenção de todos os bens relacionados no art. 3º, II, da Convenção, serão rateadas entre os condôminos na proporção dos quinhões de que trata o art. 23, e comporão o orçamento ordinário de que trata o art. 8º, I, “b”.",
+ nota:"O texto original não enunciava o critério de rateio — a frase ficava sem predicado. A proposta o explicita."}
 
 ];
 
@@ -633,6 +696,38 @@ function criarBotoesVoto(id) {
   return html;
 }
 
+function corpoTexto(txt, subs) {
+  let h = '<div class="bloco-txt">' + esc(txt);
+  if(subs) subs.forEach(s => { h += '<span class="sub">' + esc(s) + '</span>'; });
+  return h + '</div>';
+}
+
+function bloco(classe, rotulo, txt, subs) {
+  return '<div class="bloco ' + classe + '"><div class="bloco-lbl">' + rotulo + '</div>' +
+         corpoTexto(txt, subs) + '</div>';
+}
+
+function renderTextos(it) {
+  // Sem alternativa: bloco único
+  if(it.identico) {
+    return bloco("bloco-unico", "Texto original — mantido, sem alternativa apresentada", it.texto, it.subs);
+  }
+  // Supressão: original destacado em vermelho, seguido do efeito
+  if(it.origem === "supressao") {
+    return bloco("bloco-orig", "Texto original — proposta de 27/04/2026", it.original, it.originalSubs) +
+           bloco("bloco-sup", "Em deliberação — supressão", it.texto, it.subs);
+  }
+  // Dispositivo novo, sem correspondente anterior
+  if(it.semOriginal) {
+    return '<div class="bloco bloco-orig"><div class="bloco-lbl">Texto original</div>' +
+           '<div class="bloco-txt vazio">Não havia dispositivo correspondente na proposta de 27/04/2026.</div></div>' +
+           bloco("bloco-prop", "Texto em deliberação", it.texto, it.subs);
+  }
+  // Caso geral: original × proposta
+  return bloco("bloco-orig", "Texto original — proposta de 27/04/2026", it.original, it.originalSubs) +
+         bloco("bloco-prop", "Texto em deliberação", it.texto, it.subs);
+}
+
 function renderItens() {
   let html = '';
   ITENS.forEach(it => {
@@ -643,9 +738,7 @@ function renderItens() {
     html += '<div class="item-head"><span class="item-ref">' + esc(it.ref) + '</span>';
     html += '<span class="selo ' + selo.cls + '">' + selo.txt + '</span></div>';
     if(it.contexto) html += '<div class="contexto">' + esc(it.contexto) + '</div>';
-    html += '<div class="item-texto">' + esc(it.texto);
-    if(it.subs) it.subs.forEach(s => { html += '<span class="sub">' + esc(s) + '</span>'; });
-    html += '</div>';
+    html += renderTextos(it);
     if(it.nota) html += '<div class="item-nota">' + esc(it.nota) + '</div>';
     html += criarBotoesVoto(it.id);
     html += '</div></div>';
