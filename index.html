@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>2ª Votação — Dispositivos Destacados · Convenção do Condomínio Sítio do Engenho</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   2ª RODADA — SOMENTE OS DISPOSITIVOS DESTACADOS
+   Configure SCRIPT_URL no bloco <script> abaixo.
+   ══════════════════════════════════════════ */
+
+:root {
+  --fav: #059669; --fav-bg: #ecfdf5; --fav-bd: #a7f3d0;
+  --con: #dc2626; --con-bg: #fef2f2; --con-bd: #fecaca;
+  --abs: #d97706; --abs-bg: #fffbeb; --abs-bd: #fde68a;
+  --des: #7c3aed; --des-bg: #f5f3ff; --des-bd: #ddd6fe;
+  --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1; --slate-400: #94a3b8; --slate-500: #64748b;
+  --slate-700: #334155; --slate-800: #1e293b; --slate-900: #0f172a;
+  --font: 'Libre Baskerville', Baskerville, Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--slate-100);
+  color: var(--slate-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TELA DE LOGIN ── */
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--slate-900) 0%, var(--slate-800) 50%, var(--slate-700) 100%);
+  padding: 20px;
+}
+.login-card {
+  background: #fff; border-radius: 12px; padding: 40px 36px;
+  max-width: 460px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+}
+.login-card .badge {
+  font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--slate-500); font-weight: 700; margin-bottom: 8px; text-align: center;
+}
+.login-card h1 {
+  font-size: 21px; font-weight: 700; color: var(--slate-900);
+  margin: 0 0 6px; line-height: 1.3; text-align: center;
+}
+.login-card .sub { font-size: 13px; color: var(--slate-500); text-align: center; margin: 0; }
+.login-card .divider { width: 40px; height: 2px; background: var(--des); margin: 16px auto 20px; }
+.login-card .escopo {
+  background: var(--des-bg); border: 1px solid var(--des-bd); border-radius: 6px;
+  padding: 12px 14px; font-size: 11.5px; color: #5b21b6; line-height: 1.6; margin-bottom: 20px;
+}
+.login-card label {
+  display: block; font-size: 10.5px; font-weight: 700; color: #475569;
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px;
+}
+.login-card input[type="text"], .login-card input[type="email"] {
+  width: 100%; padding: 11px 14px; font-size: 14px; font-family: var(--font);
+  border: 1.5px solid #d1d5db; border-radius: 6px; outline: none; background: var(--slate-50);
+  margin-bottom: 14px;
+}
+.login-card input:focus { border-color: var(--des); }
+.btn-primary {
+  width: 100%; padding: 13px; font-size: 13px; font-weight: 700; font-family: var(--font);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+  color: var(--slate-50); border: none; border-radius: 6px; cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.5; cursor: wait; }
+.login-card .note { font-size: 10.5px; color: var(--slate-400); text-align: center; margin-top: 14px; line-height: 1.5; }
+.erro { color: var(--con); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+.ja-votou { text-align: center; padding: 20px 0; }
+.ja-votou .icon { font-size: 40px; margin-bottom: 12px; }
+.ja-votou .msg { font-size: 15px; color: var(--fav); font-weight: 700; margin-bottom: 8px; }
+.ja-votou .detalhe { font-size: 13px; color: var(--slate-500); line-height: 1.5; }
+
+/* ── HEADER FIXO ── */
+.header {
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 60%, var(--slate-700) 100%);
+  padding: 18px 24px 14px; color: var(--slate-50);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.header-inner { max-width: 820px; margin: 0 auto; }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.header .badge-sm { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate-400); font-weight: 600; margin-bottom: 2px; }
+.header h1 { font-size: 17px; font-weight: 700; margin: 0; }
+.votante-tag {
+  background: var(--slate-800); border-radius: 6px; padding: 5px 12px;
+  border: 1px solid var(--slate-700);
+}
+.votante-tag .lbl { font-size: 9px; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.05em; }
+.votante-tag .nome { font-size: 12.5px; font-weight: 700; color: var(--slate-200); }
+.progress-bar { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+.progress-track { flex: 1; height: 5px; background: var(--slate-700); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+.progress-fill.completo { background: linear-gradient(90deg, #22c55e, #16a34a); }
+.progress-fill.parcial { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+.progress-count { font-size: 11.5px; color: var(--slate-300); font-weight: 600; white-space: nowrap; }
+.contadores { display: flex; gap: 12px; margin-top: 7px; flex-wrap: wrap; }
+.contadores .item { display: flex; align-items: center; gap: 4px; }
+.contadores .dot { width: 7px; height: 7px; border-radius: 50%; }
+.contadores .txt { font-size: 10px; color: var(--slate-400); }
+.contadores .txt strong { color: var(--slate-200); }
+
+/* ── CORPO ── */
+.corpo { max-width: 820px; margin: 0 auto; padding: 22px 16px 120px; }
+
+.aviso-escopo {
+  background: #fff; border: 1px solid var(--des-bd); border-left: 5px solid var(--des);
+  border-radius: 8px; padding: 16px 20px; margin-bottom: 20px;
+}
+.aviso-escopo h2 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--des); margin: 0 0 8px; font-weight: 700;
+}
+.aviso-escopo p { font-size: 12.5px; color: var(--slate-700); line-height: 1.7; margin: 0 0 6px; }
+.aviso-escopo .legenda { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.titulo-secao {
+  background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+  padding: 10px 20px; color: var(--slate-300); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px;
+  margin: 24px 0 12px;
+}
+
+.item-card {
+  margin-bottom: 14px; background: #fff; border-radius: 8px;
+  border: 1px solid var(--slate-200); border-left: 5px solid var(--slate-200);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03); overflow: hidden;
+}
+.item-card.v-favoravel { border-left-color: var(--fav); }
+.item-card.v-contrario { border-left-color: var(--con); }
+.item-card.v-abstencao { border-left-color: var(--abs); }
+
+.item-body { padding: 15px 20px; }
+.item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.item-ref {
+  font-size: 13px; font-weight: 800; color: var(--slate-900);
+}
+.selo {
+  display: inline-block; padding: 2px 8px; border-radius: 3px;
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+}
+.selo-novo { background: rgba(124,58,237,0.10); color: #6d28d9; }
+.selo-mantido { background: rgba(100,116,139,0.12); color: var(--slate-500); }
+.selo-supressao { background: rgba(220,38,38,0.09); color: var(--con); }
+.selo-aprovado { background: rgba(217,119,6,0.12); color: #b45309; }
+
+.contexto {
+  font-size: 11px; color: var(--slate-400); font-style: italic;
+  padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--slate-200);
+}
+.item-texto { font-size: 13.5px; line-height: 1.75; color: var(--slate-900); }
+.item-texto .sub { display: block; margin-left: 18px; margin-top: 5px; font-size: 12.5px; color: var(--slate-800); }
+.item-nota {
+  margin-top: 9px; padding: 8px 12px; background: var(--slate-50);
+  border-left: 3px solid var(--slate-300); border-radius: 0 4px 4px 0;
+  font-size: 11px; color: var(--slate-500); line-height: 1.6;
+}
+
+/* ── BOTÕES DE VOTO ── */
+.btns-voto { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.btn-voto {
+  padding: 7px 15px; font-size: 11px; font-weight: 500; font-family: var(--font);
+  letter-spacing: 0.04em; text-transform: uppercase;
+  border: 1.5px solid var(--slate-300); border-radius: 4px;
+  cursor: pointer; background: #fff; color: var(--slate-400);
+  transition: all 0.15s ease; display: flex; align-items: center; gap: 4px;
+}
+.btn-voto:hover { background: var(--slate-50); }
+.btn-voto.sel-favoravel { border-color: var(--fav); background: var(--fav-bg); color: var(--fav); font-weight: 700; }
+.btn-voto.sel-contrario { border-color: var(--con); background: var(--con-bg); color: var(--con); font-weight: 700; }
+.btn-voto.sel-abstencao { border-color: var(--abs); background: var(--abs-bg); color: var(--abs); font-weight: 700; }
+
+/* ── RODAPÉ DE AÇÕES ── */
+.acoes { text-align: center; margin-top: 28px; }
+.btn-revisar {
+  padding: 11px 28px; font-size: 11.5px; font-weight: 700; font-family: var(--font);
+  background: #fff; color: var(--slate-800); border: 1.5px solid var(--slate-300);
+  border-radius: 6px; cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.btn-submeter {
+  padding: 14px 44px; font-size: 13.5px; font-weight: 700; font-family: var(--font);
+  color: #fff; border: none; border-radius: 6px; cursor: pointer;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.btn-submeter.pronto { background: linear-gradient(135deg, var(--fav), #047857); }
+.btn-submeter.parcial { background: linear-gradient(135deg, #475569, var(--slate-500)); }
+.btn-submeter:disabled { opacity: 0.5; cursor: wait; }
+.aviso-sub { font-size: 10.5px; color: var(--slate-400); margin-top: 10px; line-height: 1.5; }
+
+/* ── RESUMO ── */
+.resumo-box {
+  margin-top: 18px; background: #fff; border-radius: 8px;
+  border: 1px solid var(--slate-200); padding: 22px; display: none; text-align: left;
+}
+.resumo-box.visivel { display: block; }
+.resumo-box h2 {
+  font-size: 13px; font-weight: 700; color: var(--slate-900);
+  margin: 0 0 14px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.resumo-linha { padding-left: 8px; font-size: 12.5px; line-height: 1.9; }
+.resumo-linha.pendente { color: var(--slate-300); font-style: italic; }
+.resumo-grupo { margin-bottom: 10px; border-bottom: 1px solid var(--slate-100); padding-bottom: 6px; }
+.resumo-grupo .rg-titulo { font-weight: 700; color: var(--slate-500); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+
+/* ── CONFIRMAÇÃO ── */
+.confirmacao-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #064e3b, #059669, #34d399); padding: 20px;
+}
+.confirmacao-card {
+  background: #fff; border-radius: 12px; padding: 48px 36px;
+  max-width: 480px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.2); text-align: center;
+}
+.confirmacao-card .check {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--fav-bg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; border: 3px solid var(--fav-bd);
+  font-size: 32px; color: var(--fav);
+}
+.confirmacao-card h1 { font-size: 20px; font-weight: 700; color: var(--slate-900); margin: 0 0 8px; }
+.confirmacao-card .msg { font-size: 14px; color: #475569; margin: 0 0 20px; line-height: 1.6; }
+.confirmacao-card .info-box {
+  padding: 14px 20px; background: var(--slate-50); border-radius: 8px;
+  border: 1px solid var(--slate-200); font-size: 12px; color: var(--slate-500); line-height: 1.6;
+}
+.confirmacao-card .timestamp { font-size: 11px; color: var(--slate-400); margin-top: 20px; }
+
+/* ── OVERLAY ── */
+.overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15,23,42,0.7); display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+.overlay .spinner {
+  width: 40px; height: 40px; border: 3px solid var(--slate-700);
+  border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TELA 1: LOGIN / IDENTIFICAÇÃO
+     ═══════════════════════════════════════════════════════════ -->
+<div id="tela-login" class="login-wrap">
+  <div class="login-card">
+    <div class="badge">Assembleia Geral · 2ª Rodada</div>
+    <h1>Condomínio Sítio do Engenho</h1>
+    <p class="sub">Votação dos Dispositivos Destacados para Emenda</p>
+    <div class="divider"></div>
+
+    <div class="escopo">
+      <strong>Escopo desta votação.</strong> Votam-se <strong>apenas</strong> os dispositivos
+      destacados para emenda na apuração de 27/04/2026, agora com os textos compilados pelo
+      Conselho Fiscal (art. 19 da Convenção). Os demais dispositivos já estão aprovados e
+      <strong>não</strong> voltam à deliberação.
+    </div>
+
+    <div id="form-login">
+      <label for="inp-nome">Nome completo do Condômino</label>
+      <input type="text" id="inp-nome" placeholder="Conforme registro condominial">
+      <label for="inp-email">E-mail (mesmo da convocação)</label>
+      <input type="email" id="inp-email" placeholder="seu@email.com">
+      <div id="login-erro" class="erro hidden"></div>
+      <button class="btn-primary" id="btn-entrar" onclick="entrar()">Acessar Cédula de Votação</button>
+      <p class="note">Voto individual e identificado, conforme regimento. Cada e-mail vota uma única vez nesta rodada.</p>
+    </div>
+
+    <div id="msg-ja-votou" class="ja-votou hidden">
+      <div class="icon">✓</div>
+      <div class="msg">Voto já registrado</div>
+      <div class="detalhe">O condômino <strong id="nome-ja-votou"></strong> já submeteu sua cédula desta rodada com este e-mail. Cada e-mail pode votar apenas uma vez.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TELA 2: VOTAÇÃO
+     ═══════════════════════════════════════════════════════════ -->
+<div id="tela-votacao" class="hidden">
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="badge-sm">Cédula · 2ª Rodada · Dispositivos Destacados</div>
+          <h1>Convenção · Sítio do Engenho</h1>
+        </div>
+        <div class="votante-tag">
+          <div class="lbl">Votante</div>
+          <div class="nome" id="hdr-nome"></div>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-track"><div class="progress-fill parcial" id="progress-fill" style="width:0%"></div></div>
+        <span class="progress-count" id="progress-count">0/0</span>
+      </div>
+      <div class="contadores" id="contadores"></div>
+    </div>
+  </div>
+
+  <div class="corpo">
+    <div class="aviso-escopo">
+      <h2>Como ler esta cédula</h2>
+      <p>Cada item traz o dispositivo destacado com o texto que vai à deliberação. O selo indica a natureza do texto:</p>
+      <div class="legenda">
+        <span class="selo selo-novo">Texto novo</span>
+        <span class="selo selo-mantido">Redação mantida</span>
+        <span class="selo selo-supressao">Supressão</span>
+        <span class="selo selo-aprovado">Altera dispositivo aprovado</span>
+      </div>
+      <p style="margin-top:10px"><strong>Redação mantida</strong> significa que não houve texto alternativo compilado para aquele dispositivo — o texto original volta ao colégio para que seja aprovado ou rejeitado em definitivo.</p>
+    </div>
+    <div id="corpo-itens"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TELA 3: CONFIRMAÇÃO
+     ═══════════════════════════════════════════════════════════ -->
+<div id="tela-confirmacao" class="confirmacao-wrap hidden">
+  <div class="confirmacao-card">
+    <div class="check">✓</div>
+    <h1>Cédula Registrada com Sucesso</h1>
+    <p class="msg">A votação de <strong id="conf-nome"></strong> foi registrada e não poderá ser alterada.</p>
+    <div class="info-box">O resultado consolidado será apresentado pelo Conselho Fiscal na assembleia geral, conforme art. 19 da Convenção.</div>
+    <p class="timestamp" id="conf-timestamp"></p>
+  </div>
+</div>
+
+<div id="overlay" class="overlay hidden"><div class="spinner"></div></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   CONFIGURAÇÃO
+
+   ATENÇÃO — 2ª RODADA: use uma implantação/planilha NOVA, ou
+   acrescente o controle por rodada no Apps Script. Se apontar para
+   a mesma planilha da 1ª votação, TODOS os condôminos aparecerão
+   como "já votou" e ninguém conseguirá entrar.
+   ══════════════════════════════════════════════════════════════ */
+const SCRIPT_URL = "COLE_AQUI_A_URL_DA_IMPLANTACAO_DA_2A_RODADA";
+const RODADA = 2;
+
+/* ══════════════════════════════════════════════════════════════
+   DISPOSITIVOS SUBMETIDOS À 2ª VOTAÇÃO
+   Fonte: lista de destaques da apuração de 27/04/2026, com os
+   textos do Anteprojeto Consolidado.
+   origem: "novo" | "mantido" | "supressao" | "aprovado"
+   ══════════════════════════════════════════════════════════════ */
+const ITENS = [
+
+/* ── TÍTULO II ── */
+{id:"a3iic", secao:"Título II – Da Propriedade e das Áreas", ref:"Art. 3º, II, “c”", origem:"novo",
+ contexto:"Art. 3º. O condomínio é composto por: […] II. Áreas Comuns:",
+ texto:"c) a Casa de Farinha, composta por forno a lenha, prensa, caixão para massa prensada, roda movimentada por dois homens, caixão de farinha torrada e áreas para prensagem e raspagem da mandioca, conforme estado de conservação e equipamentos existentes na data desta Convenção, cuja atualização do memorial descritivo poderá ser feita por simples deliberação da assembleia geral ordinária, dispensada nova alteração convencional;"},
+
+{id:"a3iie", ref:"Art. 3º, II, “e”", origem:"novo",
+ contexto:"Art. 3º, II — Áreas Comuns",
+ texto:"e) os poços de água, atualmente em número de dois:",
+ subs:["1. um escavado, com aproximadamente 8m de profundidade e 1m de diâmetro, situado no quadrilátero da base do catavento, revestido com anéis de cimento, equipado com instalações para elevação e distribuição;",
+       "2. outro artesiano, com aproximadamente 24m de profundidade e 6” de diâmetro, perfurado nas imediações da casa de farinha, revestido com tubos geomecânicos, equipado com bomba elétrica submersa e rede de distribuição;",
+       "A abertura, desativação ou substituição de poços não exige alteração desta Convenção, bastando registro no balancete e comunicação à assembleia geral ordinária seguinte;"]},
+
+{id:"a3iihi", ref:"Art. 3º, II, “h” e “i”", origem:"novo",
+ contexto:"Art. 3º, II — Áreas Comuns · desdobramento da antiga alínea “h” em duas",
+ texto:"h) as cercas e os muros de limite, os portões e a via de acesso aos lotes;",
+ subs:["i) a rede elétrica e a iluminação viária e da quadra de areia;"],
+ nota:"Voto único: as duas alíneas resultam do desdobramento de um mesmo dispositivo. Aprovadas, as alíneas seguintes passam a “j” (casa do caseiro) e “k” (demais coisas da planta)."},
+
+/* ── TÍTULO IV ── */
+{id:"a4i", secao:"Título IV – Dos Condôminos: Direitos e Deveres", ref:"Art. 4º, I", origem:"novo",
+ contexto:"Art. 4º. Define-se como Condômino:",
+ texto:"I. o proprietário de área comum, observado o § 1º;"},
+
+{id:"a4ii", ref:"Art. 4º, II", origem:"mantido",
+ contexto:"Art. 4º. Define-se como Condômino:",
+ texto:"II. o proprietário de lote;"},
+
+{id:"a4iii", ref:"Art. 4º, III", origem:"novo",
+ contexto:"Art. 4º. Define-se como Condômino:",
+ texto:"III. o proprietário de chalé, independentemente do regime jurídico — superfície, acessão ou outro — sob o qual a edificação se vincula ao lote em que está implantada;"},
+
+{id:"a4iv", ref:"Art. 4º, IV", origem:"novo",
+ contexto:"Art. 4º. Define-se como Condômino:",
+ texto:"IV. o cônjuge sobrevivente (viúvo ou viúva) de filho ou filha de João Cunha Rebouças e Maria do Carmo Rebouças, enquanto desejar;"},
+
+{id:"a4p1", ref:"Art. 4º, § 1º", origem:"novo",
+ contexto:"Art. 4º — condição de condômino do inciso I",
+ texto:"§ 1º. O inciso I é exclusivo dos filhos e filhas de João Cunha Rebouças e Maria do Carmo Rebouças e dos seus respectivos meeiros ou meeiras, sendo intransferível a terceiros por ato entre vivos; falecido o titular, a condição transmite-se aos seus herdeiros na forma da lei sucessória, sem prejuízo do disposto no inciso V para os demais descendentes."},
+
+{id:"a4p2", ref:"Art. 4º, § 2º", origem:"novo",
+ contexto:"Art. 4º — definição de Chalé, para fins do inciso III",
+ texto:"§ 2º. Para fins do inciso III, entende-se por Chalé toda edificação habitável implantada sobre lote próprio ou alheio, registrada perante o Conselho Fiscal, que manterá cadastro atualizado dos chalés existentes e de seus proprietários."},
+
+{id:"a6ii", ref:"Art. 6º, II", origem:"novo",
+ contexto:"Art. 6º. São direitos do Condômino:",
+ texto:"II. utilizar as áreas comuns conforme a sua destinação, observada a ordem de reserva ou agendamento aplicável a cada bem (art. 13), sem excluir a utilização pelos demais condôminos, descendentes ou dependentes;",
+ nota:"Remissão corrigida: o anteprojeto remetia a “arts. 13 e 26”, mas o art. 26 trata de rateio de despesas, não de reserva."},
+
+{id:"a6iv", ref:"Art. 6º, IV", origem:"novo",
+ contexto:"Art. 6º. São direitos do Condômino:",
+ texto:"IV. convocar assembleia geral, na forma do art. 15, e participar das assembleias, nelas debatendo e votando os assuntos da ordem do dia;"},
+
+{id:"a7vi", ref:"Art. 7º, VI", origem:"novo",
+ contexto:"Art. 7º. São deveres do Condômino:",
+ texto:"VI. abster-se de realizar obras, ampliações ou modificações externas que comprometam a segurança, a estética do conjunto ou os limites do lote, sem prévia aprovação do síndico, ouvido o Conselho Fiscal quando a obra exceder simples reforma interna;"},
+
+{id:"a7vii", ref:"Art. 7º, VII", origem:"novo",
+ contexto:"Art. 7º. São deveres do Condômino:",
+ texto:"VII. manter o lote limpo e roçado, mesmo antes de edificar, sob pena de, após notificação e prazo de 15 (quinze) dias sem regularização, o serviço ser executado pelo condomínio, com o custo lançado contra o condômino omisso, acrescido de 20% (vinte por cento) a título de administração;"},
+
+/* ── TÍTULO V ── */
+{id:"a8iiib", secao:"Título V – Da Administração do Condomínio", ref:"Art. 8º, III, “b”", origem:"novo",
+ contexto:"Art. 8º, III. Conselho Fiscal — competências:",
+ texto:"b) autorizar, nos termos do art. 13, § 1º, as estadas na Casa Paterna superiores a 15 (quinze) dias;",
+ nota:"Remissão ajustada ao art. 13 renumerado (a regra das estadas passou de § 2º a § 1º)."},
+
+{id:"a8iiie", ref:"Art. 8º, III, “e”", origem:"novo",
+ contexto:"Art. 8º, III. Conselho Fiscal — competências:",
+ texto:"e) conduzir o processo eleitoral, sendo vedado a membro candidato participar dos atos de habilitação de candidaturas ou de apuração do pleito em que concorre, cabendo tais atos aos demais membros não candidatos; havendo candidatura de todos os membros do Conselho, a condução caberá a comissão eleitoral ad hoc de 3 (três) condôminos não candidatos, escolhidos em assembleia;"},
+
+{id:"a8iiif", ref:"Art. 8º, III, “f”", origem:"novo",
+ contexto:"Art. 8º, III. Conselho Fiscal — competências:",
+ texto:"f) instaurar, processar e instruir o procedimento apuratório por descumprimento da convenção ou das leis de regência, assegurados ao condômino investigado o contraditório e a ampla defesa, com prazo de manifestação de 15 (quinze) dias após notificação, submetendo o relatório e a proposta de arquivamento ou sanção à deliberação da assembleia;"},
+
+{id:"a9p1", ref:"Art. 9º, § 1º", origem:"mantido",
+ contexto:"Art. 9º — eleição e mandato",
+ texto:"§ 1º. O mandato de todos os membros eleitos será de 2 (dois) anos, permitida a reeleição sucessiva e indefinida para qualquer um dos cargos."},
+
+{id:"a9p2", ref:"Art. 9º, § 2º", origem:"mantido",
+ contexto:"Art. 9º — eleição e mandato",
+ texto:"§ 2º. Os eleitos serão empossados no dia 1º de janeiro seguinte à sua eleição, o qual findará em 31 de dezembro do ano posterior."},
+
+/* ── TÍTULO VI ── */
+{id:"a10caput", secao:"Título VI – Das Unidades Autônomas (Lotes)", ref:"Art. 10, caput", origem:"aprovado",
+ contexto:"Art. 10 — destinação e divisas dos lotes",
+ texto:"Art. 10. Os 16 lotes de uso individual destinam-se à edificação residencial unifamiliar, sendo permitido o cultivo de cerca viva ou a instalação de gradis. É vedada a construção de muros ou cercas com linhas de arame.",
+ nota:"O caput do art. 10 foi APROVADO na 1ª rodada. Esta é uma proposta de alteração do texto já aprovado, submetida ao colégio por deliberação do Conselho Fiscal. Rejeitada, prevalece a redação aprovada em 27/04/2026."},
+
+{id:"a10p1", ref:"Art. 10, § 1º", origem:"novo",
+ contexto:"Art. 10 — alienação de lotes e chalés",
+ texto:"§ 1º. A alienação onerosa de lote ou chalé, e a cessão do direito de neles edificar, é restrita aos herdeiros, seus descendentes e dependentes, aos quais se assegura direito de preferência, na ordem: (i) demais coproprietários do bem; (ii) herdeiros; (iii) descendentes; (iv) dependentes."},
+
+{id:"a10p2", ref:"Art. 10, § 2º", origem:"novo",
+ contexto:"Art. 10 — exercício do direito de preferência",
+ texto:"§ 2º. O alienante notificará o Conselho Fiscal, por escrito, com as condições do negócio, para manifestação dos titulares da preferência em 30 (trinta) dias, sob pena de decadência."},
+
+{id:"a10p3", ref:"Art. 10, § 3º", origem:"novo",
+ contexto:"Art. 10 — indivisibilidade do lote",
+ texto:"§ 3º. É vedado o desmembramento de lote em partes de área inferior à do lote original, ainda que para transferência a mais de um herdeiro, descendente ou dependente, os quais exercerão a titularidade em condomínio sobre o lote indivisível.",
+ nota:"Renumerado: no anteprojeto este dispositivo aparecia também como “§ 2º”, em duplicidade com o anterior."},
+
+/* ── TÍTULO VII ── */
+{id:"a12caput", secao:"Título VII – Das Áreas Comuns e Sua Utilização", ref:"Art. 12, caput", origem:"novo",
+ contexto:"Art. 12 — utilização das áreas comuns",
+ texto:"Art. 12. As áreas comuns são de livre utilização pelos condôminos, seus descendentes e dependentes, respeitadas as hipóteses de reserva."},
+
+{id:"a12p1", ref:"Art. 12, § 1º", origem:"mantido",
+ contexto:"Art. 12 — definição de Dependente",
+ texto:"§ 1º. Consideram-se Dependentes aqueles que, independentemente de laço consanguíneo, desfrutam de reconhecimento e tratamento familiar análogo ao de descendentes."},
+
+{id:"a12p2", ref:"Art. 12, § 2º", origem:"novo",
+ contexto:"Art. 12 — cessação da condição de Dependente",
+ texto:"§ 2º. A condição de dependente cessa com o fim da convivência que a originou, cabendo ao condômino comunicar o fato ao Conselho Fiscal em até 30 (trinta) dias."},
+
+{id:"a13ii", ref:"Art. 13, II", origem:"novo",
+ contexto:"Art. 13. O uso da Casa Paterna reger-se-á pelos critérios de: […]",
+ texto:"II. inexistindo agendamento conflitante, prevalece a ordem cronológica do pedido de reserva."},
+
+{id:"a13sup", ref:"Art. 13 — supressão do § 1º", origem:"supressao",
+ contexto:"Dispositivo constante da proposta votada em 27/04/2026",
+ texto:"Suprimir o § 1º do art. 13, de seguinte teor: “A prioridade de agendamento não se aplica aos enfermos e menores de 12 anos acompanhados das mães.”",
+ nota:"Item submetido em separado por implicar a eliminação de uma regra de prioridade. Voto FAVORÁVEL = suprimir; CONTRÁRIO = manter a regra na Convenção."},
+
+{id:"a13p1", ref:"Art. 13, § 1º", origem:"mantido",
+ contexto:"Art. 13 — duração das estadas na Casa Paterna",
+ texto:"§ 1º. Estadas superiores a 15 (quinze) dias dependem de autorização do Conselho Fiscal (art. 8º, III, “b”); estadas superiores a 60 (sessenta) dias dependem de aprovação em assembleia especialmente convocada para tal finalidade."},
+
+{id:"a13p2", ref:"Art. 13, § 2º", origem:"novo",
+ contexto:"Art. 13 — ocupação parcial da Casa Paterna",
+ texto:"§ 2º. A ocupação parcial da Casa Paterna por um condômino, descendente ou dependente não exclui o direito de uso dos cômodos livres pelos demais, desde que haja anuência do ocupante e observadas as regras de convivência e privacidade que a assembleia geral vier a aprovar em regimento interno."},
+
+{id:"a13p3", ref:"Art. 13, § 3º", origem:"mantido",
+ contexto:"Art. 13 — direitos dos descendentes e dependentes que renunciaram",
+ texto:"§ 3º. Aos descendentes ou dependentes dos filhos ou filhas de João Cunha Rebouças e Maria do Carmo Rebouças que tenham renunciado à herança ou cota-parte são assegurados os direitos de:",
+ subs:["I. visitação, das 8h às 20h;",
+       "II. reserva da casa paterna, mediante pagamento antecipado de taxa de uso correspondente ao valor de duas faxinas constantes do último balancete, subordinada à disponibilidade de agenda após atendidos os pedidos dos condôminos, descendentes e dependentes."]},
+
+{id:"a13p4", ref:"Art. 13, § 4º", origem:"mantido",
+ contexto:"Art. 13 — preferência na reserva",
+ texto:"§ 4º. Os condôminos, seus descendentes ou dependentes terão preferência na reserva da casa em relação aos familiares não condôminos referidos no § 3º.",
+ nota:"Renumerado de § 5º para § 4º, com a remissão interna ajustada, em razão da supressão do antigo § 1º."},
+
+/* ── TÍTULO IX ── */
+{id:"a20pu", secao:"Título IX – Do Colégio Eleitoral", ref:"Art. 20, Parágrafo Único", origem:"novo",
+ contexto:"Art. 20 — composição do colégio eleitoral",
+ texto:"Parágrafo Único. Havendo copropriedade em qualquer modalidade de condômino, o colégio eleitoral será composto por representante único, indicado por escrito ao presidente do Conselho Fiscal até 5 (cinco) dias antes do edital de convocação."},
+
+{id:"a21pu", ref:"Art. 21, Parágrafo Único", origem:"mantido",
+ contexto:"Art. 21 — elegibilidade",
+ texto:"Parágrafo Único. São inelegíveis os inadimplentes e seus respectivos descendentes ou dependentes."},
+
+/* ── TÍTULO X ── */
+{id:"a23i", secao:"Título X – Do Fundo Financeiro", ref:"Art. 23, I", origem:"mantido",
+ contexto:"Art. 23. Tipos de quinhões para rateio:",
+ texto:"I. proprietário de área comum: 1 (um) quinhão;"},
+
+{id:"a23iv", ref:"Art. 23, IV", origem:"mantido",
+ contexto:"Art. 23. Tipos de quinhões para rateio:",
+ texto:"IV. viúvo ou viúva de filho ou filha de João Cunha Rebouças e Maria do Carmo Rebouças: 1 (um) quinhão;"},
+
+{id:"a23v", ref:"Art. 23, V", origem:"mantido",
+ contexto:"Art. 23. Tipos de quinhões para rateio:",
+ texto:"V. descendente ou dependente de filho ou filha de João Cunha Rebouças e Maria do Carmo Rebouças: 1 (um) quinhão."},
+
+{id:"a24caput", ref:"Art. 24, caput", origem:"novo",
+ contexto:"Art. 24 — destinação das cotas em atraso",
+ texto:"Art. 24. Os valores recebidos a título de quitação de cotas condominiais em atraso, relativas a exercícios anteriores, serão destinados à rubrica de reserva, até que esta atinja 50% (cinquenta por cento) do orçamento anual das receitas ordinárias vigente à época do recebimento; atingido esse patamar, o excedente será destinado à rubrica de investimentos do exercício em curso."},
+
+{id:"a24pu", ref:"Art. 24, Parágrafo único", origem:"novo",
+ contexto:"Art. 24 — finalidade e uso da rubrica de reserva",
+ texto:"Parágrafo único. A rubrica de reserva destina-se a despesas emergenciais ou extraordinárias não previstas no orçamento, cuja utilização depende de deliberação do Conselho Fiscal, com ratificação pela assembleia geral ordinária seguinte."},
+
+{id:"a25caput", ref:"Art. 25, caput", origem:"novo",
+ contexto:"Art. 25 — contribuições voluntárias",
+ texto:"Art. 25. As contribuições voluntárias, de qualquer pessoa natural ou jurídica, integrarão a rubrica de investimentos e serão registradas, com identificação do doador e do valor, no balancete do respectivo exercício."},
+
+{id:"a25pu", ref:"Art. 25, Parágrafo único", origem:"novo",
+ contexto:"Art. 25 — efeitos da contribuição voluntária",
+ texto:"Parágrafo único. Contribuições voluntárias, ainda que habituais ou de valor expressivo, não conferem ao doador condição de condômino, direito de voto, ou qualquer direito real ou preferencial sobre o condomínio, podendo a assembleia deliberar formas honoríficas de reconhecimento que não impliquem tais direitos."},
+
+{id:"a26", ref:"Art. 26", origem:"novo",
+ contexto:"Art. 26 — despesas comuns e critério de rateio",
+ texto:"Art. 26. As despesas com o consumo de energia da iluminação de estrada de acesso aos lotes e áreas comuns, do sistema de irrigação, da manutenção dos poços e das bombas, o abastecimento de água e energia da casa paterna e da casa do caseiro, bem como da conservação e manutenção de todos os bens relacionados no art. 3º, II, da Convenção, serão rateadas entre os condôminos na proporção dos quinhões de que trata o art. 23, e comporão o orçamento ordinário de que trata o art. 8º, I, “b”."}
+
+];
+
+const OPCOES = [
+  {valor:"favoravel", label:"Favorável",  icon:"✓"},
+  {valor:"contrario", label:"Contrário",  icon:"✗"},
+  {valor:"abstencao", label:"Abstenção",  icon:"—"}
+];
+
+const SELOS = {
+  novo:      {cls:"selo-novo",      txt:"Texto novo"},
+  mantido:   {cls:"selo-mantido",   txt:"Redação mantida"},
+  supressao: {cls:"selo-supressao", txt:"Supressão"},
+  aprovado:  {cls:"selo-aprovado",  txt:"Altera dispositivo aprovado"}
+};
+
+/* ── Estado ── */
+let votos = {};
+let nomeVotante = "";
+let emailVotante = "";
+const todosIds = ITENS.map(i => i.id);
+
+/* ── Helpers ── */
+function $(id) { return document.getElementById(id); }
+function show(id) { $(id).classList.remove("hidden"); }
+function hide(id) { $(id).classList.add("hidden"); }
+function showOverlay() { show("overlay"); }
+function hideOverlay() { hide("overlay"); }
+function esc(t) { return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ── Login ── */
+async function entrar() {
+  const nome = $("inp-nome").value.trim();
+  const email = $("inp-email").value.trim().toLowerCase();
+  if(!nome || nome.length < 5) { $("login-erro").textContent = "Informe seu nome completo (mínimo 5 caracteres)."; show("login-erro"); return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("login-erro").textContent = "Informe um e-mail válido."; show("login-erro"); return; }
+  hide("login-erro");
+
+  showOverlay();
+  try {
+    const res = await fetch(SCRIPT_URL + "?action=check&rodada=" + RODADA + "&email=" + encodeURIComponent(email));
+    const data = await res.json();
+    if(data.jaVotou) {
+      hideOverlay();
+      hide("form-login");
+      $("nome-ja-votou").textContent = data.nome || email;
+      show("msg-ja-votou");
+      return;
+    }
+  } catch(e) {
+    // Se não conseguir verificar, permite votar (a verificação final é no envio)
+  }
+  hideOverlay();
+
+  nomeVotante = nome;
+  emailVotante = email;
+  votos = {};
+  hide("tela-login");
+  show("tela-votacao");
+  $("hdr-nome").textContent = nome;
+  renderItens();
+  atualizarProgresso();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("inp-nome").addEventListener("keydown", e => { if(e.key === "Enter") $("inp-email").focus(); });
+  $("inp-email").addEventListener("keydown", e => { if(e.key === "Enter") entrar(); });
+});
+
+/* ── Render ── */
+function criarBotoesVoto(id) {
+  let html = '<div class="btns-voto">';
+  OPCOES.forEach(op => {
+    const sel = votos[id] === op.valor;
+    html += '<button class="btn-voto ' + (sel ? 'sel-'+op.valor : '') + '" onclick="votar(\'' + id + '\',\'' + op.valor + '\')">';
+    if(sel) html += '<span>' + op.icon + '</span> ';
+    html += op.label + '</button>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function renderItens() {
+  let html = '';
+  ITENS.forEach(it => {
+    if(it.secao) html += '<div class="titulo-secao">' + esc(it.secao) + '</div>';
+    const vc = votos[it.id] ? 'v-' + votos[it.id] : '';
+    const selo = SELOS[it.origem] || SELOS.novo;
+    html += '<div class="item-card ' + vc + '" id="card-' + it.id + '"><div class="item-body">';
+    html += '<div class="item-head"><span class="item-ref">' + esc(it.ref) + '</span>';
+    html += '<span class="selo ' + selo.cls + '">' + selo.txt + '</span></div>';
+    if(it.contexto) html += '<div class="contexto">' + esc(it.contexto) + '</div>';
+    html += '<div class="item-texto">' + esc(it.texto);
+    if(it.subs) it.subs.forEach(s => { html += '<span class="sub">' + esc(s) + '</span>'; });
+    html += '</div>';
+    if(it.nota) html += '<div class="item-nota">' + esc(it.nota) + '</div>';
+    html += criarBotoesVoto(it.id);
+    html += '</div></div>';
+  });
+
+  html += '<div class="acoes">' +
+    '<button class="btn-revisar" onclick="toggleResumo()">Revisar Minha Cédula</button><br>' +
+    '<div id="erro-submit" class="erro hidden"></div>' +
+    '<button class="btn-submeter parcial" id="btn-submeter" onclick="submeter()">Submeter Cédula de Votação</button>' +
+    '<p class="aviso-sub">Após a submissão, o voto será irretratável e não poderá ser alterado.</p>' +
+    '<div class="resumo-box" id="resumo-box"></div></div>';
+
+  $("corpo-itens").innerHTML = html;
+}
+
+/* ── Votar ── */
+function votar(id, valor) {
+  if(votos[id] === valor) delete votos[id];
+  else votos[id] = valor;
+  renderItens();
+  atualizarProgresso();
+}
+
+/* ── Progresso ── */
+function atualizarProgresso() {
+  const votados = todosIds.filter(id => votos[id]).length;
+  const total = todosIds.length;
+  const pct = total > 0 ? (votados/total)*100 : 0;
+  const fill = $("progress-fill");
+  fill.style.width = pct + "%";
+  fill.className = "progress-fill " + (pct === 100 ? "completo" : "parcial");
+  $("progress-count").textContent = votados + "/" + total;
+
+  const contagem = {favoravel:0, contrario:0, abstencao:0};
+  todosIds.forEach(id => { if(votos[id] && contagem[votos[id]] !== undefined) contagem[votos[id]]++; });
+
+  const cores = {favoravel:"var(--fav)", contrario:"var(--con)", abstencao:"var(--abs)"};
+  let ch = '';
+  OPCOES.forEach(op => {
+    ch += '<div class="item"><div class="dot" style="background:' + cores[op.valor] + '"></div>' +
+          '<span class="txt">' + op.label + ': <strong>' + contagem[op.valor] + '</strong></span></div>';
+  });
+  $("contadores").innerHTML = ch;
+
+  const btn = $("btn-submeter");
+  if(btn) btn.className = "btn-submeter " + (votados === total ? "pronto" : "parcial");
+}
+
+/* ── Resumo ── */
+function toggleResumo() {
+  const box = $("resumo-box");
+  if(box.classList.contains("visivel")) { box.classList.remove("visivel"); return; }
+  let html = '<h2>Resumo — ' + esc(nomeVotante) + '</h2>';
+  let secaoAtual = "";
+  ITENS.forEach(it => {
+    if(it.secao && it.secao !== secaoAtual) {
+      secaoAtual = it.secao;
+      html += '<div class="resumo-grupo"><div class="rg-titulo">' + esc(secaoAtual) + '</div></div>';
+    }
+    const v = votos[it.id];
+    if(!v) {
+      html += '<div class="resumo-linha pendente">' + esc(it.ref) + ': — pendente —</div>';
+    } else {
+      const op = OPCOES.find(o => o.valor === v);
+      const cores = {favoravel:"var(--fav)", contrario:"var(--con)", abstencao:"var(--abs)"};
+      html += '<div class="resumo-linha" style="color:' + cores[v] + ';font-weight:600">' +
+              esc(it.ref) + ': ' + op.label + '</div>';
+    }
+  });
+  box.innerHTML = html;
+  box.classList.add("visivel");
+  box.scrollIntoView({behavior:"smooth"});
+}
+
+/* ── Submeter ── */
+async function submeter() {
+  const pendentes = todosIds.length - todosIds.filter(id => votos[id]).length;
+  if(pendentes > 0) {
+    $("erro-submit").textContent = 'Restam ' + pendentes + ' dispositivo(s) sem voto. Vote em todos para submeter.';
+    show("erro-submit");
+    return;
+  }
+  hide("erro-submit");
+  $("btn-submeter").disabled = true;
+  showOverlay();
+
+  try {
+    const payload = {
+      action: "votar",
+      rodada: RODADA,
+      nome: nomeVotante,
+      email: emailVotante,
+      votos: votos,
+      dataHora: new Date().toISOString()
+    };
+
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain"},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    if(data.erro === "ja_votou") {
+      hideOverlay();
+      alert("Este e-mail já possui uma cédula registrada nesta rodada. Não é possível votar novamente.");
+      $("btn-submeter").disabled = false;
+      return;
+    }
+
+    if(data.sucesso) {
+      hideOverlay();
+      hide("tela-votacao");
+      $("conf-nome").textContent = nomeVotante;
+      $("conf-timestamp").textContent = "Registrado em " + new Date().toLocaleString("pt-BR");
+      show("tela-confirmacao");
+      return;
+    }
+
+    throw new Error(data.erro || "Erro desconhecido");
+  } catch(e) {
+    hideOverlay();
+    $("erro-submit").textContent = "Erro ao registrar: " + e.message + ". Tente novamente.";
+    show("erro-submit");
+    $("btn-submeter").disabled = false;
+  }
+}
+</script>
+</body>
+</html>
