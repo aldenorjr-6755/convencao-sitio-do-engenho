@@ -5,7 +5,7 @@
   em dois blocos, o texto original e o texto em deliberação; voto contrário mantém
   o texto original.
 - `referendo/index.html` — **3ª rodada**: referendo do texto consolidado dos dois
-  turnos. Votação de 6 de novembro a 5 de dezembro de 2026. A cédula pede duas
+  turnos. Votação de 1º de novembro a 5 de dezembro de 2026. A cédula pede duas
   manifestações: aprovação ou rejeição do texto em bloco e, na mesma cédula, o veto
   individual de quantos dispositivos o votante entender. Veto acolhido exclui o
   dispositivo e mantém, quanto a ele, a redação da Convenção em vigor.
